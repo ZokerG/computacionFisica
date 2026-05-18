@@ -84,6 +84,33 @@ app.get('/api/stats/timeline', async (req, res) => {
   }
 });
 
+// Endpoint para App Inventor (devuelve JSON array de strings legibles)
+app.get('/api/eventos-app', async (req, res) => {
+  try {
+    const limit = Math.min(parseInt(req.query.limit) || 20, 100);
+    const { rows } = await pool.query(
+      'SELECT sensor, tipo, estado, created_at FROM eventos ORDER BY created_at DESC LIMIT $1',
+      [limit]
+    );
+    const LABELS = {
+      puerta_principal: 'Puerta Ppal',
+      sala_principal:   'Sala',
+      patio_trasero:    'Patio',
+      puerta_trasera:   'Puerta Tras.',
+      sistema:          'Sistema',
+    };
+    const lines = rows.map(r => {
+      const hora = new Date(r.created_at).toLocaleTimeString('es-CO', {
+        hour: '2-digit', minute: '2-digit', timeZone: 'America/Bogota',
+      });
+      return `${hora} · ${LABELS[r.sensor] || r.sensor} · ${r.estado}`;
+    });
+    res.json(lines);
+  } catch (err) {
+    res.status(500).json([]);
+  }
+});
+
 // ── Estado en memoria ───────────────────────────────────────────
 let systemState = 'DESARMADO';
 const zoneState = { zona1: false, zona2: false, zona3: false, zona4: false };
