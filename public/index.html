@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,20 +11,45 @@
   <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
   <script src="/socket.io/socket.io.js"></script>
   <style>
-    * { font-family: 'Inter', system-ui, sans-serif; }
-    body { background: #f8fafc; }
+    * {
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+
+    body {
+      background: #f8fafc;
+    }
 
     @keyframes slideIn {
-      from { transform: translateX(110%); opacity: 0; }
-      to   { transform: translateX(0);    opacity: 1; }
-    }
-    .notif-enter { animation: slideIn .2s ease forwards; }
+      from {
+        transform: translateX(110%);
+        opacity: 0;
+      }
 
-    ::-webkit-scrollbar { width: 5px; }
-    ::-webkit-scrollbar-track { background: #f1f5f9; }
-    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 99px; }
+      to {
+        transform: translateX(0);
+        opacity: 1;
+      }
+    }
+
+    .notif-enter {
+      animation: slideIn .2s ease forwards;
+    }
+
+    ::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 99px;
+    }
   </style>
 </head>
+
 <body class="text-slate-900 min-h-screen antialiased">
 
   <!-- Notificaciones -->
@@ -36,15 +62,14 @@
       <div class="flex items-center gap-2">
         <svg class="w-4 h-4 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-            d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/>
+            d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
         </svg>
         <span class="text-sm font-semibold text-slate-800">Alarma IoT</span>
         <span class="text-slate-300 mx-1">·</span>
         <span class="text-sm text-slate-400 font-normal">Monitor</span>
       </div>
 
-      <div id="system-badge"
-        class="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full
+      <div id="system-badge" class="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full
                border border-emerald-200 bg-emerald-50 text-emerald-700 transition-all duration-300">
         <span id="system-dot" class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
         <span id="system-text">Desarmado</span>
@@ -58,7 +83,8 @@
     <!-- Zonas -->
     <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
 
-      <div id="card-zona1" class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm transition-all duration-300">
+      <div id="card-zona1"
+        class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm transition-all duration-300">
         <div class="flex items-center justify-between mb-3">
           <span class="text-[10px] font-semibold text-slate-400 uppercase tracking-widest">MAG · D25</span>
           <span class="zone-dot w-2 h-2 rounded-full bg-emerald-400"></span>
@@ -67,7 +93,8 @@
         <p class="zone-status mt-1 text-xs text-slate-400">Sin actividad</p>
       </div>
 
-      <div id="card-zona2" class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm transition-all duration-300">
+      <div id="card-zona2"
+        class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm transition-all duration-300">
         <div class="flex items-center justify-between mb-3">
           <span class="text-[10px] font-semibold text-slate-400 uppercase tracking-widest">PIR · D27</span>
           <span class="zone-dot w-2 h-2 rounded-full bg-emerald-400"></span>
@@ -76,16 +103,18 @@
         <p class="zone-status mt-1 text-xs text-slate-400">Sin actividad</p>
       </div>
 
-      <div id="card-zona3" class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm transition-all duration-300">
+      <div id="card-zona3"
+        class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm transition-all duration-300">
         <div class="flex items-center justify-between mb-3">
           <span class="text-[10px] font-semibold text-slate-400 uppercase tracking-widest">PIR · D26</span>
           <span class="zone-dot w-2 h-2 rounded-full bg-emerald-400"></span>
         </div>
-        <p class="text-sm font-semibold text-slate-800">Patio Trasero</p>
+        <p class="text-sm font-semibold text-slate-800">Sala Trasera</p>
         <p class="zone-status mt-1 text-xs text-slate-400">Sin actividad</p>
       </div>
 
-      <div id="card-zona4" class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm transition-all duration-300">
+      <div id="card-zona4"
+        class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm transition-all duration-300">
         <div class="flex items-center justify-between mb-3">
           <span class="text-[10px] font-semibold text-slate-400 uppercase tracking-widest">MAG · D33</span>
           <span class="zone-dot w-2 h-2 rounded-full bg-emerald-400"></span>
@@ -135,10 +164,14 @@
       <table class="w-full text-sm">
         <thead>
           <tr class="border-b border-slate-100 bg-slate-50/60">
-            <th class="text-left py-2.5 px-5 text-[10px] font-semibold text-slate-400 uppercase tracking-widest">Hora</th>
-            <th class="text-left py-2.5 px-5 text-[10px] font-semibold text-slate-400 uppercase tracking-widest">Sensor</th>
-            <th class="text-left py-2.5 px-5 text-[10px] font-semibold text-slate-400 uppercase tracking-widest">Tipo</th>
-            <th class="text-left py-2.5 px-5 text-[10px] font-semibold text-slate-400 uppercase tracking-widest">Estado</th>
+            <th class="text-left py-2.5 px-5 text-[10px] font-semibold text-slate-400 uppercase tracking-widest">Hora
+            </th>
+            <th class="text-left py-2.5 px-5 text-[10px] font-semibold text-slate-400 uppercase tracking-widest">Sensor
+            </th>
+            <th class="text-left py-2.5 px-5 text-[10px] font-semibold text-slate-400 uppercase tracking-widest">Tipo
+            </th>
+            <th class="text-left py-2.5 px-5 text-[10px] font-semibold text-slate-400 uppercase tracking-widest">Estado
+            </th>
           </tr>
         </thead>
         <tbody id="event-log" class="divide-y divide-slate-50"></tbody>
@@ -149,4 +182,5 @@
 
   <script src="/js/app.js"></script>
 </body>
+
 </html>

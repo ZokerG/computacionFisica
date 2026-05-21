@@ -5,27 +5,27 @@ const socket = io();
 // ── Mapas ────────────────────────────────────────────────────────
 const SENSOR_LABELS = {
   puerta_principal: 'Puerta Principal',
-  sala_principal:   'Sala Principal',
-  patio_trasero:    'Patio Trasero',
-  puerta_trasera:   'Puerta Trasera',
-  sistema:          'Sistema',
+  sala_principal: 'Sala Principal',
+  patio_trasero: 'Sala Trasera',
+  puerta_trasera: 'Puerta Trasera',
+  sistema: 'Sistema',
 };
 
 const SENSOR_ORDER = ['puerta_principal', 'sala_principal', 'patio_trasero', 'puerta_trasera'];
 
 // ── Estado ───────────────────────────────────────────────────────
 const eventCounts = { puerta_principal: 0, sala_principal: 0, patio_trasero: 0, puerta_trasera: 0 };
-const typeCounts  = { MAG: 0, PIR: 0 };
-const timeline    = [];
+const typeCounts = { MAG: 0, PIR: 0 };
+const timeline = [];
 
 // ── Paleta light ─────────────────────────────────────────────────
 const C = {
-  border:  '#e2e8f0',
-  text:    '#64748b',
-  muted:   '#94a3b8',
-  blue:    '#2563eb',
-  rose:    '#f43f5e',
-  red:     '#ef4444',
+  border: '#e2e8f0',
+  text: '#64748b',
+  muted: '#94a3b8',
+  blue: '#2563eb',
+  rose: '#f43f5e',
+  red: '#ef4444',
   emerald: '#10b981',
 };
 
@@ -158,36 +158,36 @@ function pushTimeline(timestamp) {
 
 // ── UI ───────────────────────────────────────────────────────────
 function setZoneState(zona, activa) {
-  const card  = document.getElementById(`card-${zona}`);
+  const card = document.getElementById(`card-${zona}`);
   if (!card) return;
-  const dot   = card.querySelector('.zone-dot');
+  const dot = card.querySelector('.zone-dot');
   const label = card.querySelector('.zone-status');
 
   if (activa) {
-    card.style.borderColor     = '#fca5a5';
+    card.style.borderColor = '#fca5a5';
     card.style.backgroundColor = '#fff7f7';
-    card.style.boxShadow       = '0 0 0 3px rgba(239,68,68,.06)';
-    dot.style.background       = '#ef4444';
+    card.style.boxShadow = '0 0 0 3px rgba(239,68,68,.06)';
+    dot.style.background = '#ef4444';
     dot.classList.add('animate-pulse');
-    label.textContent          = 'Alerta';
-    label.style.color          = '#dc2626';
-    label.style.fontWeight     = '600';
+    label.textContent = 'Alerta';
+    label.style.color = '#dc2626';
+    label.style.fontWeight = '600';
   } else {
-    card.style.borderColor     = '';
+    card.style.borderColor = '';
     card.style.backgroundColor = '';
-    card.style.boxShadow       = '';
-    dot.style.background       = '#10b981';
+    card.style.boxShadow = '';
+    dot.style.background = '#10b981';
     dot.classList.remove('animate-pulse');
-    label.textContent          = 'Sin actividad';
-    label.style.color          = '#94a3b8';
-    label.style.fontWeight     = '';
+    label.textContent = 'Sin actividad';
+    label.style.color = '#94a3b8';
+    label.style.fontWeight = '';
   }
 }
 
 function setSystemState(estado) {
   const badge = document.getElementById('system-badge');
-  const dot   = document.getElementById('system-dot');
-  const text  = document.getElementById('system-text');
+  const dot = document.getElementById('system-dot');
+  const text = document.getElementById('system-text');
   text.textContent = estado === 'ARMADO' ? 'Armado' : 'Desarmado';
 
   if (estado === 'ARMADO') {
@@ -203,15 +203,15 @@ function setSystemState(estado) {
 
 function addEventRow(ev, prepend = true) {
   const tbody = document.getElementById('event-log');
-  const tr    = document.createElement('tr');
+  const tr = document.createElement('tr');
   tr.className = 'hover:bg-slate-50 transition-colors duration-100';
 
   const time = new Date(ev.timestamp || ev.created_at)
     .toLocaleTimeString('es-CO', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
 
   const stateStyle = {
-    ALERTA:    'color:#dc2626;font-weight:600',
-    ARMADO:    'color:#2563eb;font-weight:600',
+    ALERTA: 'color:#dc2626;font-weight:600',
+    ARMADO: 'color:#2563eb;font-weight:600',
     DESARMADO: 'color:#059669;font-weight:500',
   }[ev.estado] || 'color:#94a3b8';
 
@@ -247,7 +247,7 @@ function showNotification(ev) {
   container.appendChild(n);
   setTimeout(() => {
     n.style.transition = 'opacity .25s ease';
-    n.style.opacity    = '0';
+    n.style.opacity = '0';
     setTimeout(() => n.remove(), 250);
   }, 5000);
 }
@@ -258,8 +258,8 @@ socket.on('init', ({ systemState, zoneState }) => {
   Object.entries(zoneState).forEach(([zona, activa]) => setZoneState(zona, activa));
 });
 
-socket.on('system_state', ({ estado })        => setSystemState(estado));
-socket.on('zone_state',   ({ zona, activa })  => setZoneState(zona, activa));
+socket.on('system_state', ({ estado }) => setSystemState(estado));
+socket.on('zone_state', ({ zona, activa }) => setZoneState(zona, activa));
 
 socket.on('evento', (ev) => {
   if (ev.estado === 'ALERTA' && ev.sensor in eventCounts) {
@@ -287,13 +287,13 @@ async function loadInitialData() {
       fetch('/api/eventos?limit=20'),
     ]);
 
-    const stats   = await statsRes.json();
-    const tlData  = await timelineRes.json();
+    const stats = await statsRes.json();
+    const tlData = await timelineRes.json();
     const eventos = await eventosRes.json();
 
     stats.forEach(row => {
       if (row.sensor in eventCounts) eventCounts[row.sensor] += row.total;
-      if (row.tipo   in typeCounts)  typeCounts[row.tipo]    += row.total;
+      if (row.tipo in typeCounts) typeCounts[row.tipo] += row.total;
     });
     refreshBar();
     refreshDonut();

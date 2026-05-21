@@ -84,6 +84,11 @@ app.get('/api/stats/timeline', async (req, res) => {
   }
 });
 
+// Estado actual del sistema (para carga inicial en App Inventor)
+app.get('/api/estado', (req, res) => {
+  res.type('text/plain').send(systemState);
+});
+
 // Endpoint para App Inventor (devuelve JSON array de strings legibles)
 app.get('/api/eventos-app', async (req, res) => {
   try {
